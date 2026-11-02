@@ -30,14 +30,17 @@
   .field.blue-field input { background: #f0f8ff; border-color: #aad4f5; color: #0c447c; font-weight: 600; }
 
   /* expense line table in form */
-  .exp-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 4px; }
-  .exp-table th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: #888; padding: 4px 8px; text-align: left; border-bottom: 1px solid #eee; }
-  .exp-table th:not(:first-child) { text-align: right; }
-  .exp-table td { padding: 5px 8px; border-bottom: 1px solid #f5f5f5; vertical-align: middle; }
-  .exp-table td:first-child { color: #555; font-size: 13px; width: 38%; }
-  .exp-table td:not(:first-child) { text-align: right; }
-  .exp-table input { width: 100%; padding: 4px 6px; border: 1px solid #ddd; border-radius: 4px; font-size: 12px; text-align: right; background: #fafafa; }
+  .exp-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 4px; table-layout: fixed; }
+  .exp-table th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: #888; padding: 3px 8px; text-align: left; border-bottom: 1px solid #eee; }
+  .exp-table th:nth-child(2), .exp-table th:nth-child(3) { text-align: right; }
+  .exp-table td { padding: 2px 8px; border-bottom: 1px solid #f5f5f5; vertical-align: middle; line-height: 1.2; }
+  .exp-table td:nth-child(1) { color: #555; width: 30%; white-space: nowrap; }
+  .exp-table td:nth-child(2) { width: 17%; text-align: right; }
+  .exp-table td:nth-child(3) { width: 13%; text-align: right; }
+  .exp-table td:nth-child(4) { font-size: 11px; color: #aaa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: help; }
+  .exp-table input { width: 100%; padding: 3px 6px; border: 1px solid #ddd; border-radius: 4px; font-size: 12px; text-align: right; background: #fafafa; }
   .exp-table .inf-input { width: 68px; }
+  .exp-table tr.sub-row td:nth-child(1) { padding-left: 20px; color: #888; }
 
   .repair-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; margin-bottom: 14px; }
   .repair-row  { display: flex; align-items: center; gap: 8px; }
@@ -298,87 +301,20 @@
     &#9888; <strong>Underwriting note:</strong> Defaults are calibrated to Eau Claire 2026 market data. EC mill rate rose ~15% from 2023–2026 so taxes are set at 3.5% inflation. Insurance updated to $1,800 (realistic floor for 2–4 unit in EC per Steadily/market data). Management kept at 8% market rate — stress-test at this even if you self-manage. Each line inflates at its own rate over the hold period.
   </div>
   <table class="exp-table">
-    <thead>
-      <tr>
-        <th>Expense</th>
-        <th>Annual Amount ($)</th>
-        <th>Annual Inflation (%)</th>
-        <th>Notes</th>
-      </tr>
-    </thead>
+    <thead><tr><th>Expense</th><th>Annual Amount ($)</th><th>Inflation (%/yr)</th><th>Notes (hover for detail)</th></tr></thead>
     <tbody>
-      <tr>
-        <td>Maintenance &amp; Repairs</td>
-        <td><input type="number" id="e-maint" value="0"><div style="font-size:10px;color:#aaa;margin-top:2px;">Leave 0 to use % of rents below</div></td>
-        <td><input type="number" id="i-maint" value="2" class="inf-input"></td>
-        <td style="font-size:11px;color:#aaa;">Or use % of gross rents:</td>
-      </tr>
-      <tr>
-        <td style="padding-left:20px;color:#888;">↳ Maintenance as % of gross rents</td>
-        <td><input type="number" id="maint-pct" value="10"><div style="font-size:10px;color:#aaa;margin-top:2px;">Used if dollar amount above = 0</div></td>
-        <td>—</td>
-        <td style="font-size:11px;color:#aaa;">Typical 8–12%</td>
-      </tr>
-      <tr>
-        <td>Property Management</td>
-        <td><input type="number" id="e-mgmt" value="0"><div style="font-size:10px;color:#aaa;margin-top:2px;">Leave 0 to use % of rents below</div></td>
-        <td><input type="number" id="i-mgmt" value="2" class="inf-input"></td>
-        <td style="font-size:11px;color:#aaa;">Or use % of gross rents:</td>
-      </tr>
-      <tr>
-        <td style="padding-left:20px;color:#888;">↳ Management as % of gross rents</td>
-        <td><input type="number" id="mgmt-pct" value="8"><div style="font-size:10px;color:#aaa;margin-top:2px;">Used if dollar amount above = 0</div></td>
-        <td>—</td>
-        <td style="font-size:11px;color:#aaa;">Market rate 8–10%</td>
-      </tr>
-      <tr>
-        <td>Property Taxes<div style="font-size:10px;color:#aaa;margin-top:2px;">EC mill rate: ~$21.95/$1k AV (2026). Effective rate ~1.46% of market value. $160k property ≈ $2,340/yr · $200k ≈ $2,920/yr · $260k ≈ $3,800/yr. Get actual from Eau Claire County assessor.</div></td>
-        <td><input type="number" id="e-taxes" value="2800"></td>
-        <td><input type="number" id="i-taxes" value="3.5" class="inf-input"></td>
-        <td style="font-size:11px;color:#aaa;">Mill rate rose ~5%/yr 2023–2026 (18.98→21.95). 3.5% conservative forward estimate.</td>
-      </tr>
-      <tr>
-        <td>Insurance<div style="font-size:10px;color:#aaa;margin-top:2px;">2–4 unit landlord policy in WI: $1,500–$2,500/yr (2026). Get a quote from Colleen/Obie/Steadily for your specific property.</div></td>
-        <td><input type="number" id="e-insurance" value="1800"></td>
-        <td><input type="number" id="i-insurance" value="5" class="inf-input"></td>
-        <td style="font-size:11px;color:#aaa;">Running 5–8%/yr nationally. 5% conservative.</td>
-      </tr>
-      <tr>
-        <td>Owner Utilities (monthly → annual)</td>
-        <td><input type="number" id="e-utilities" value="0"><div style="font-size:10px;color:#aaa;margin-top:2px;">Enter monthly amount</div></td>
-        <td><input type="number" id="i-utilities" value="3" class="inf-input"></td>
-        <td style="font-size:11px;color:#aaa;">Gas, electric, water if owner-paid</td>
-      </tr>
-      <tr>
-        <td>Water / Sewer (annual)<div style="font-size:10px;color:#aaa;margin-top:2px;">EC duplex avg ~$276/quarter = ~$1,100/yr per building. Enter 0 if tenant-paid or included in utilities above.</div></td>
-        <td><input type="number" id="e-water" value="0"></td>
-        <td><input type="number" id="i-water" value="3" class="inf-input"></td>
-        <td style="font-size:11px;color:#aaa;">EC water rates typically 3%/yr. Enter if owner-paid.</td>
-      </tr>
-      <tr>
-        <td>Garbage / Trash</td>
-        <td><input type="number" id="e-garbage" value="0"></td>
-        <td><input type="number" id="i-garbage" value="2" class="inf-input"></td>
-        <td style="font-size:11px;color:#aaa;">Annual cost</td>
-      </tr>
-      <tr>
-        <td>Lawn Care / Snow Removal</td>
-        <td><input type="number" id="e-lawn" value="0"></td>
-        <td><input type="number" id="i-lawn" value="3" class="inf-input"></td>
-        <td style="font-size:11px;color:#aaa;">Annual cost</td>
-      </tr>
-      <tr>
-        <td>Marketing / Advertising</td>
-        <td><input type="number" id="e-marketing" value="100"></td>
-        <td><input type="number" id="i-marketing" value="2" class="inf-input"></td>
-        <td style="font-size:11px;color:#aaa;">Listing fees, signs, etc.</td>
-      </tr>
-      <tr>
-        <td>Other Expense</td>
-        <td><input type="number" id="e-other" value="0"></td>
-        <td><input type="number" id="i-other" value="2" class="inf-input"></td>
-        <td style="font-size:11px;color:#aaa;">HOA, misc.</td>
-      </tr>
+      <tr><td>Maintenance &amp; Repairs</td><td><input type="number" id="e-maint" value="0"></td><td><input type="number" id="i-maint" value="2" class="inf-input"></td><td title="Leave the dollar amount at 0 to use the % of gross rents line below. If you enter dollars, it inflates at the rate shown.">$ amount; leave 0 to use % below</td></tr>
+      <tr class="sub-row"><td>↳ Maintenance % of gross rents</td><td><input type="number" id="maint-pct" value="10"></td><td>—</td><td title="Used only when the dollar amount above is 0. Typical 8–12% of gross rents.">Used if $ above = 0. Typical 8–12%</td></tr>
+      <tr><td>Property Management</td><td><input type="number" id="e-mgmt" value="0"></td><td><input type="number" id="i-mgmt" value="2" class="inf-input"></td><td title="Leave the dollar amount at 0 to use the % of gross rents line below.">$ amount; leave 0 to use % below</td></tr>
+      <tr class="sub-row"><td>↳ Management % of gross rents</td><td><input type="number" id="mgmt-pct" value="8"></td><td>—</td><td title="Used only when the dollar amount above is 0. Market rate is 8–10%. Keep it there even if you self-manage, to stress-test hiring it out.">Used if $ above = 0. Market 8–10%</td></tr>
+      <tr><td>Property Taxes</td><td><input type="number" id="e-taxes" value="2800"></td><td><input type="number" id="i-taxes" value="3.5" class="inf-input"></td><td title="EC mill rate ~$21.95 per $1k assessed value (2026), effective ~1.46% of market value. $160k ≈ $2,340/yr · $200k ≈ $2,920/yr · $260k ≈ $3,800/yr. Mill rate rose ~5%/yr 2023–2026 (18.98 to 21.95); 3.5% is a conservative forward estimate. Get the actual figure from the county assessor.">~1.46% of value. Get actual from assessor</td></tr>
+      <tr><td>Insurance</td><td><input type="number" id="e-insurance" value="1800"></td><td><input type="number" id="i-insurance" value="5" class="inf-input"></td><td title="2–4 unit landlord policy in WI runs $1,500–$2,500/yr (2026). Get a quote from Colleen, Obie or Steadily for the specific property. Premiums running 5–8%/yr nationally; 5% is conservative.">2–4 unit WI policy: $1,500–$2,500/yr</td></tr>
+      <tr><td>Owner Utilities (enter monthly)</td><td><input type="number" id="e-utilities" value="0"></td><td><input type="number" id="i-utilities" value="3" class="inf-input"></td><td title="Enter the MONTHLY amount. Gas and electric only (common areas, heat if owner-paid). Water/sewer goes on its own line below.">Gas &amp; electric only. Water is below</td></tr>
+      <tr><td>Water / Sewer (annual)</td><td><input type="number" id="e-water" value="0"></td><td><input type="number" id="i-water" value="3" class="inf-input"></td><td title="EC duplex averages ~$276/quarter, about $1,100/yr per building. Enter 0 if tenants pay it.">EC duplex avg ~$1,100/yr. 0 if tenant-paid</td></tr>
+      <tr><td>Garbage / Trash</td><td><input type="number" id="e-garbage" value="0"></td><td><input type="number" id="i-garbage" value="2" class="inf-input"></td><td title="Annual cost.">Annual cost</td></tr>
+      <tr><td>Lawn Care / Snow Removal</td><td><input type="number" id="e-lawn" value="0"></td><td><input type="number" id="i-lawn" value="3" class="inf-input"></td><td title="Annual cost.">Annual cost</td></tr>
+      <tr><td>Marketing / Advertising</td><td><input type="number" id="e-marketing" value="100"></td><td><input type="number" id="i-marketing" value="2" class="inf-input"></td><td title="Listing fees, signs, etc.">Listing fees, signs, etc.</td></tr>
+      <tr><td>Other Expense</td><td><input type="number" id="e-other" value="0"></td><td><input type="number" id="i-other" value="2" class="inf-input"></td><td title="HOA, misc.">HOA, misc.</td></tr>
     </tbody>
   </table>
 
