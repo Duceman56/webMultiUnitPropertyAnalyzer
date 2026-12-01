@@ -334,13 +334,13 @@
       <select id="num-units" onchange="buildUnitFields()">
         <option value="1">1 — Single Family</option>
         <option value="2">2 — Duplex</option>
-        <option value="3">3 — Triplex</option>
-        <option value="4" selected>4 — Quadplex</option>
+        <option value="3" selected>3 — Triplex</option>
+        <option value="4">4 — Quadplex</option>
       </select>
     </div>
     <div class="field">
       <label>Purchase Price ($)</label>
-      <input type="number" id="purchase-price" value="160000" oninput="updatePMI()">
+      <input type="number" id="purchase-price" value="280000" oninput="updatePMI()">
     </div>
     <div class="field">
       <label>Down Payment (%)</label>
@@ -418,12 +418,12 @@
       <tr class="sub-row"><td>↳ Maintenance % of gross rents</td><td><input type="number" id="maint-pct" value="10"></td><td>—</td><td title="Used only when the dollar amount above is 0. Typical 8–12% of gross rents.">Used if $ above = 0. Typical 8–12%</td></tr>
       <tr><td>Property Management</td><td><input type="number" id="e-mgmt" value="0"></td><td><input type="number" id="i-mgmt" value="2" class="inf-input"></td><td title="Leave the dollar amount at 0 to use the % of gross rents line below.">$ amount; leave 0 to use % below</td></tr>
       <tr class="sub-row"><td>↳ Management % of gross rents</td><td><input type="number" id="mgmt-pct" value="8"></td><td>—</td><td title="Used only when the dollar amount above is 0. Market rate is 8–10%. Keep it there even if you self-manage, to stress-test hiring it out.">Used if $ above = 0. Market 8–10%</td></tr>
-      <tr><td>Property Taxes</td><td><input type="number" id="e-taxes" value="2800"></td><td><input type="number" id="i-taxes" value="3.5" class="inf-input"></td><td title="EC mill rate ~$21.95 per $1k assessed value (2026), effective ~1.46% of market value. $160k ≈ $2,340/yr · $200k ≈ $2,920/yr · $260k ≈ $3,800/yr. Mill rate rose ~5%/yr 2023–2026 (18.98 to 21.95); 3.5% is a conservative forward estimate. Get the actual figure from the county assessor.">~1.46% of value. Get actual from assessor</td></tr>
-      <tr><td>Insurance</td><td><input type="number" id="e-insurance" value="1800"></td><td><input type="number" id="i-insurance" value="5" class="inf-input"></td><td title="2–4 unit landlord policy in WI runs $1,500–$2,500/yr (2026). Get a quote from Colleen, Obie or Steadily for the specific property. Premiums running 5–8%/yr nationally; 5% is conservative.">2–4 unit WI policy: $1,500–$2,500/yr</td></tr>
-      <tr class="monthly"><td>Owner Utilities (enter monthly)</td><td><input type="number" id="e-utilities" value="0"></td><td><input type="number" id="i-utilities" value="3" class="inf-input"></td><td title="Enter the MONTHLY amount. Gas and electric only (common areas, heat if owner-paid). Water/sewer goes on its own line below.">Gas &amp; electric only. Water is below</td></tr>
-      <tr><td>Water / Sewer (annual)</td><td><input type="number" id="e-water" value="0"></td><td><input type="number" id="i-water" value="3" class="inf-input"></td><td title="EC duplex averages ~$276/quarter, about $1,100/yr per building. Enter 0 if tenants pay it.">EC duplex avg ~$1,100/yr. 0 if tenant-paid</td></tr>
-      <tr class="trivial"><td>Garbage / Trash</td><td><input type="number" id="e-garbage" value="0"></td><td><input type="number" id="i-garbage" value="2" class="inf-input"></td><td title="Annual cost.">Annual cost</td></tr>
-      <tr class="trivial"><td>Lawn Care / Snow Removal</td><td><input type="number" id="e-lawn" value="0"></td><td><input type="number" id="i-lawn" value="3" class="inf-input"></td><td title="Annual cost.">Annual cost</td></tr>
+      <tr><td>Property Taxes</td><td><input type="number" id="e-taxes" value="4100"></td><td><input type="number" id="i-taxes" value="3.5" class="inf-input"></td><td title="EC mill rate ~$21.95 per $1k assessed value (2026), effective ~1.46% of market value. $160k ≈ $2,340/yr · $200k ≈ $2,920/yr · $260k ≈ $3,800/yr. Mill rate rose ~5%/yr 2023–2026 (18.98 to 21.95); 3.5% is a conservative forward estimate. Get the actual figure from the county assessor.">~1.46% of value. Get actual from assessor</td></tr>
+      <tr><td>Insurance</td><td><input type="number" id="e-insurance" value="2200"></td><td><input type="number" id="i-insurance" value="5" class="inf-input"></td><td title="2–4 unit landlord policy in WI runs $1,500–$2,500/yr (2026). Get a quote from Colleen, Obie or Steadily for the specific property. Premiums running 5–8%/yr nationally; 5% is conservative.">2–4 unit WI policy: $1,500–$2,500/yr</td></tr>
+      <tr class="monthly"><td>Owner Utilities (enter monthly)</td><td><input type="number" id="e-utilities" value="150"></td><td><input type="number" id="i-utilities" value="3" class="inf-input"></td><td title="Enter the MONTHLY amount. Gas and electric only (common areas, heat if owner-paid). Water/sewer goes on its own line below.">Gas &amp; electric only. Water is below</td></tr>
+      <tr><td>Water / Sewer (annual)</td><td><input type="number" id="e-water" value="1100"></td><td><input type="number" id="i-water" value="3" class="inf-input"></td><td title="EC duplex averages ~$276/quarter, about $1,100/yr per building. Enter 0 if tenants pay it.">EC duplex avg ~$1,100/yr. 0 if tenant-paid</td></tr>
+      <tr class="trivial"><td>Garbage / Trash</td><td><input type="number" id="e-garbage" value="400"></td><td><input type="number" id="i-garbage" value="2" class="inf-input"></td><td title="Annual cost.">Annual cost</td></tr>
+      <tr class="trivial"><td>Lawn Care / Snow Removal</td><td><input type="number" id="e-lawn" value="600"></td><td><input type="number" id="i-lawn" value="3" class="inf-input"></td><td title="Annual cost.">Annual cost</td></tr>
       <tr class="trivial"><td>Marketing / Advertising</td><td><input type="number" id="e-marketing" value="0"></td><td><input type="number" id="i-marketing" value="2" class="inf-input"></td><td title="Listing fees, signs, etc.">Listing fees, signs, etc.</td></tr>
       <tr class="trivial"><td>Other Expense</td><td><input type="number" id="e-other" value="0"></td><td><input type="number" id="i-other" value="2" class="inf-input"></td><td title="HOA, misc.">HOA, misc.</td></tr>
     </tbody>
@@ -459,7 +459,7 @@
   <div class="form-grid-2" style="margin-bottom:12px;">
     <div class="field wide">
       <label>Land Value ($)</label>
-      <input type="number" id="land-value" value="20000">
+      <input type="number" id="land-value" value="40000">
       <div class="hint">Not depreciable. Check county assessor for land/building split.</div>
     </div>
     <div class="field">
@@ -467,18 +467,23 @@
       <input type="number" id="tax-rate" value="22" step="1">
       <div class="hint">Federal + WI state combined marginal rate.</div>
     </div>
+    <div class="field wide">
+      <label>Capital Gains Rate at Sale (%)</label>
+      <input type="number" id="cg-rate" value="20" step="1">
+      <div class="hint">Long-term gain above depreciation. ~15% federal + ~5% WI (after WI's 30% exclusion). 25% federal recapture on depreciation is applied separately.</div>
+    </div>
   </div>
 
   <h2>Exit / Projection Settings</h2>
   <div class="form-grid-4" style="margin-bottom:12px;">
     <div class="field">
       <label>Hold Period (years)</label>
-      <input type="number" id="hold-years" value="20" min="1" step="1">
+      <input type="number" id="hold-years" value="10" min="1" step="1">
     </div>
     <div class="field wide">
       <label>Terminal Cap Rate (%)</label>
-      <input type="number" id="terminal-cap" value="7" step="0.25">
-      <div class="hint">Cap rate buyers will pay at sale. Drives exit value from NOI.</div>
+      <input type="number" id="terminal-cap" value="7.5" step="0.25">
+      <div class="hint">Cap rate buyers will pay at sale; exit value = sale-year NOI ÷ this. Use 0.5–1% above your purchase cap rate to be safe.</div>
     </div>
     <div class="field wide">
       <label>Selling Costs (%)</label>
@@ -488,7 +493,7 @@
     <div class="field wide">
       <label>Annual Appreciation (%)</label>
       <input type="number" id="appreciation" value="3" step="0.25">
-      <div class="hint">EC 10-yr avg ~6.8% annualized at resale; Zillow shows +1.3% in 2026. 3% is a conservative long-term assumption. Fallback if terminal cap rate method gives lower exit value.</div>
+      <div class="hint">Reference only: shown next to the cap-rate exit value as a sanity check. Used for the exit only if Terminal Cap is 0.</div>
     </div>
   </div>
 
@@ -577,8 +582,8 @@ function buildUnitFields() {
     return h + '</div></div>';
   };
   document.getElementById('unit-fields').innerHTML =
-    block('Current rent per unit ($/mo)', 'cur', 1100) +
-    block('Market rent per unit ($/mo)', 'mkt', 1200);
+    block('Current rent per unit ($/mo)', 'cur', 1200) +
+    block('Market rent per unit ($/mo)', 'mkt', 1300);
 }
 
 // Build year-N expense total with per-line inflation
@@ -629,11 +634,11 @@ function verdictRows(cfDoor, capRate, dscr, coc, expRatio) {
     }
     return `<tr class="${cls}"><td>${label}</td><td>${fmtFn(val)}</td><td>${lbl}</td></tr>`;
   }
-  html += row('Cash Flow / Door', cfDoor, v=>`$${fmt2(v)}/mo`, 200, 100, 'PASS — Strong', 'OK — Acceptable', 'FAIL — Too thin');
+  html += row('Cash Flow / Door (after CapEx)', cfDoor, v=>`$${fmt2(v)}/mo`, 125, 50, 'PASS — Strong', 'OK — Acceptable', 'FAIL — Too thin');
   html += row('Cap Rate', capRate, v=>fmtP(v), 7, 5.5, 'PASS — Strong', 'OK — Acceptable', 'FAIL — Below threshold');
   html += row('Debt Service Coverage', dscr, v=>v.toFixed(2)+'x', 1.25, 1.0, 'PASS — Lender-friendly', 'OK — Barely covers', 'FAIL — Does not cover debt');
   html += row('Cash-on-Cash Return', coc, v=>fmtP(v), 6, 4, 'PASS — Good return', 'OK — Marginal', 'FAIL — Poor return');
-  html += row('Expense Ratio', expRatio, v=>fmtP(v), 50, 60, 'PASS — Healthy (35–50%)', 'OK — Watch expenses', 'FAIL — Too high', true);
+  html += row('Expense Ratio', expRatio, v=>fmtP(v), 55, 65, 'PASS — Normal (45–55%)', 'OK — Watch expenses', 'FAIL — Too high', true);
   let ovLabel, ovClass, ovNote;
   if      (flags===0) { ovLabel='STRONG DEAL';           ovClass='overall-pass'; ovNote='All metrics pass.'; }
   else if (flags===1) { ovLabel='PROCEED WITH CAUTION';  ovClass='overall-ok';   ovNote='One metric below threshold.'; }
@@ -678,6 +683,7 @@ function runAnalysis() {
   const terminalCap  = +document.getElementById('terminal-cap').value / 100;
   const sellCostsPct = +document.getElementById('sell-costs').value / 100;
   const appreciation = +document.getElementById('appreciation').value / 100;
+  const cgRate       = +document.getElementById('cg-rate').value / 100;
   const contingencyPct = +document.getElementById('contingency').value / 100;
   const repairFunding  = document.getElementById('repair-funding').value;
   const rehabVacMo     = +document.getElementById('rehab-vac').value;
@@ -741,8 +747,8 @@ function runAnalysis() {
   const egiM       = grossMarketTotal  - vacLossM;
   const noiC       = egiC - E1C.total;
   const noiM       = egiM - E1M.total;
-  const cfC        = noiC - annualDebtSvc - pmiAnnual;
-  const cfM        = noiM - annualDebtSvc - pmiAnnual;
+  const cfC        = noiC - annualDebtSvc - pmiAnnual - capexAnnual;
+  const cfM        = noiM - annualDebtSvc - pmiAnnual - capexAnnual;
   const capRateC   = price > 0 ? (noiC / price) * 100 : 0;
   const capRateM   = price > 0 ? (noiM / price) * 100 : 0;
   const dscrC      = annualDebtSvc > 0 ? noiC / annualDebtSvc : 0;
@@ -753,8 +759,6 @@ function runAnalysis() {
   const grmM       = grossMarketTotal  > 0 ? price / grossMarketTotal  : 0;
   const cfDoorC    = cfC / numUnits / 12;
   const cfDoorM    = cfM / numUnits / 12;
-  const cfDoorCapexC = (cfC - capexAnnual) / numUnits / 12;
-  const cfDoorCapexM = (cfM - capexAnnual) / numUnits / 12;
   const expRatioC  = egiC > 0 ? (E1C.total / egiC) * 100 : 0;
   const expRatioM  = egiM > 0 ? (E1M.total / egiM) * 100 : 0;
 
@@ -762,8 +766,16 @@ function runAnalysis() {
   const depreciableBasis = Math.max(0, price - landValue);
   const annualDepr       = depreciableBasis / 27.5;
   const annualTaxShield  = annualDepr * marginalRate;
-  const totalAccumDepr   = annualDepr * holdYears;
-  const deprRecaptureTax = totalAccumDepr * 0.25;
+  const costBasis        = price + closingCosts + totalRepairs;
+  function saleTax(yr, exitVal) {
+    const accum = annualDepr * Math.min(yr, 27.5);
+    const gain  = exitVal * (1 - sellCostsPct) - (costBasis - accum);
+    if (gain <= 0) return { recap: 0, cg: 0, total: 0 };
+    const recap = Math.min(gain, accum) * 0.25;
+    const cg    = Math.max(0, gain - accum) * cgRate;
+    return { recap, cg, total: recap + cg };
+  }
+  let exitFinal = null;
 
   // PMI drop-off
   const ltvThreshold = price * 0.80;
@@ -810,8 +822,8 @@ function runAnalysis() {
 
     const bal       = remainingBalance(yr);
     const pmiThisYr = (pmiMonthly > 0 && bal > ltvThreshold) ? pmiAnnual : 0;
-    const cfC_yr    = noiC_yr - annualDebtSvc - pmiThisYr;
-    const cfM_yr    = noiM_yr - annualDebtSvc - pmiThisYr;
+    const cfC_yr    = noiC_yr - annualDebtSvc - pmiThisYr - capex_yr;
+    const cfM_yr    = noiM_yr - annualDebtSvc - pmiThisYr - capex_yr;
 
     const priorBal  = yr > 1 ? remainingBalance(yr - 1) : loanAmount;
     const eqPaydown = priorBal - bal;
@@ -820,19 +832,19 @@ function runAnalysis() {
     const cocC_yr   = totalCashInvested > 0 ? (cfC_yr / totalCashInvested) * 100 : 0;
     const cocM_yr   = totalCashInvested > 0 ? (cfM_yr / totalCashInvested) * 100 : 0;
 
-    // Exit value: use terminal cap rate on exit NOI (more realistic),
-    // but floor at appreciation-based value so you don't get weird negatives
+    // Exit value: terminal cap rate on sale-year NOI only (appreciation is a fallback if cap = 0)
     const apprecVal   = price * Math.pow(1 + appreciation, yr);
-    const exitValCapC = terminalCap > 0 ? noiC_yr / terminalCap : apprecVal;
-    const exitValCapM = terminalCap > 0 ? noiM_yr / terminalCap : apprecVal;
-    const exitValC    = Math.max(exitValCapC, apprecVal);
-    const exitValM    = Math.max(exitValCapM, apprecVal);
+    const exitValC    = terminalCap > 0 ? noiC_yr / terminalCap : apprecVal;
+    const exitValM    = terminalCap > 0 ? noiM_yr / terminalCap : apprecVal;
+    const taxC        = saleTax(yr, exitValC);
+    const taxM        = saleTax(yr, exitValM);
 
     // Use current rents exit value for equity/balance display
     const displayVal  = exitValC;
     const equity      = displayVal - bal;
-    const netSaleC    = exitValC * (1 - sellCostsPct) - bal - deprRecaptureTax;
-    const netSaleM    = exitValM * (1 - sellCostsPct) - bal - deprRecaptureTax;
+    const netSaleC    = exitValC * (1 - sellCostsPct) - bal - taxC.total;
+    const netSaleM    = exitValM * (1 - sellCostsPct) - bal - taxM.total;
+    if (yr === holdYears) exitFinal = { exitValC, exitValM, apprecVal, taxC, taxM, noiC_yr, noiM_yr };
 
     if (yr < holdYears) {
       irrFlowsC.push(cfC_yr);
@@ -874,11 +886,9 @@ function runAnalysis() {
   const irrVerdC = irrVerdict(irrC);
   const irrVerdM = irrVerdict(irrM);
 
-  // Terminal cap exit value for display
-  const exitNOI_C = rentOnlyC * Math.pow(1+rentGrowth, holdYears) + otherIncome + recoveries;
-  const exitNOI_M = rentOnlyM * Math.pow(1+rentGrowth, holdYears) + otherIncome + recoveries;
-  const exitCapValC = terminalCap > 0 ? (exitNOI_C / terminalCap) : price * Math.pow(1+appreciation, holdYears);
-  const exitCapValM = terminalCap > 0 ? (exitNOI_M / terminalCap) : price * Math.pow(1+appreciation, holdYears);
+  const exitCapValC = exitFinal.exitValC, exitCapValM = exitFinal.exitValM;
+  const taxSaleC = exitFinal.taxC, taxSaleM = exitFinal.taxM;
+  const apprecRef = exitFinal.apprecVal;
 
   // ── STRESS TEST ──
   function quickCF(testRate, testVac, gross) {
@@ -887,7 +897,7 @@ function runAnalysis() {
     const eg2  = gross * (1 - testVac);
     const exp2 = year1Expenses(gross, maintPctVal, mgmtPctVal).total;
     const noi2 = eg2 - exp2;
-    const cf2  = noi2 - ds2 - pmiAnnual;
+    const cf2  = noi2 - ds2 - pmiAnnual - capexAnnual;
     return { cfDoor: cf2 / numUnits / 12, dscr: ds2 > 0 ? noi2 / ds2 : 0 };
   }
   const stressRates  = [rate, rate+0.01, rate+0.02];
@@ -901,7 +911,7 @@ function runAnalysis() {
     let dscrCells = `<td class="row-label-cell">${stressLabels[ri]}</td>`;
     stressVacs.forEach(v2 => {
       const { cfDoor, dscr } = quickCF(r2, v2, grossCurrentTotal);
-      cfCells   += `<td class="${stressClass(cfDoor, 200, 100)}">$${Math.round(cfDoor)}</td>`;
+      cfCells   += `<td class="${stressClass(cfDoor, 125, 50)}">$${Math.round(cfDoor)}</td>`;
       dscrCells += `<td class="${stressClass(dscr, 1.25, 1.0)}">${dscr.toFixed(2)}x</td>`;
     });
     stressCFRows   += `<tr>${cfCells}</tr>`;
@@ -925,7 +935,7 @@ function runAnalysis() {
       const eg2    = gross2 * (1 - vacancyRate);
       const exp2   = year1Expenses(gross2, maintPctVal, mgmtPctVal).total;
       const noi2   = eg2 - exp2;
-      const cf2    = noi2 - ds2 - pmiAnnual;
+      const cf2    = noi2 - ds2 - pmiAnnual - capexAnnual;
       const coc2   = ci2 > 0 ? (cf2 / ci2) * 100 : 0;
       const isBase = (p === price) && (mi === 2);
       row += `<td class="${sensClass(coc2)}${isBase?' sens-highlight':''}">${fmtP(coc2)}</td>`;
@@ -999,12 +1009,13 @@ function runAnalysis() {
         <tr><td class="row-label">Depreciable Basis (price − land)</td><td class="row-value">$${fmt(depreciableBasis)}</td></tr>
         <tr class="depr-row"><td class="row-label">Annual Depreciation (27.5 yr)</td><td class="row-value">$${fmt(annualDepr)}/yr</td></tr>
         <tr class="tax-shield-row"><td class="row-label">Est. Annual Tax Shield (${Math.round(marginalRate*100)}%)</td><td class="row-value">$${fmt(annualTaxShield)}/yr</td></tr>
-        <tr><td class="row-label">Depr. Recapture at Sale (25% × accum.)</td><td class="row-value">~$${fmt(deprRecaptureTax)} (yr ${holdYears})</td></tr>
+        <tr><td class="row-label">Depr. Recapture at Sale (25%)</td><td class="row-value">~$${fmt(taxSaleC.recap)} (yr ${holdYears})</td></tr>
+        <tr><td class="row-label">Capital Gains Tax at Sale (${Math.round(cgRate*100)}%)</td><td class="row-value">~$${fmt(taxSaleC.cg)} (yr ${holdYears})</td></tr>
         <tr class="section-head"><td colspan="2">Exit Value Estimate (yr ${holdYears})</td></tr>
-        <tr><td class="row-label">Terminal Cap Rate Method (current rents)</td><td class="row-value">$${fmt(exitCapValC)}</td></tr>
-        <tr><td class="row-label">Terminal Cap Rate Method (market rents)</td><td class="row-value">$${fmt(exitCapValM)}</td></tr>
-        <tr><td class="row-label">Appreciation Method (${fmtP(appreciation*100)} × ${holdYears} yr)</td><td class="row-value">$${fmt(price*Math.pow(1+appreciation,holdYears))}</td></tr>
-        <tr><td class="row-label" style="font-size:11px;color:#888;" colspan="2">Projection uses whichever is higher per year. Terminal cap = NOI ÷ ${fmtP(terminalCap*100)}.</td></tr>
+        <tr><td class="row-label">Sale Price @ ${fmtP(terminalCap*100)} cap (current rents)</td><td class="row-value">$${fmt(exitCapValC)}</td></tr>
+        <tr><td class="row-label">Sale Price @ ${fmtP(terminalCap*100)} cap (market rents)</td><td class="row-value">$${fmt(exitCapValM)}</td></tr>
+        <tr><td class="row-label">Reference: ${fmtP(appreciation*100)}/yr appreciation</td><td class="row-value">$${fmt(apprecRef)}</td></tr>
+        <tr><td class="row-label" style="font-size:11px;color:#888;" colspan="2">Projection uses the cap-rate value only (sale-year NOI ÷ ${fmtP(terminalCap*100)}). If it is far above the appreciation reference, your NOI growth or exit cap is probably too optimistic.</td></tr>
         <tr class="section-head"><td colspan="2">Repairs &amp; Rehab</td></tr>
         ${repairHTML}
         <tr class="ci-total"><td class="row-label">Total Cash Invested</td><td class="row-value">$${fmt(totalCashInvested)}</td></tr>
@@ -1046,10 +1057,10 @@ function runAnalysis() {
         <tr class="subtotal"><td class="row-label">NOI / Year</td><td class="val-current">$${fmt(noiC)}</td><td class="val-market">$${fmt(noiM)}</td></tr>
         <tr><td class="row-label">Less: Debt Service (P&amp;I)</td><td class="val-current">($${fmt(annualDebtSvc)})</td><td class="val-market">($${fmt(annualDebtSvc)})</td></tr>
         ${pmiMonthly>0?`<tr><td class="row-label">Less: PMI</td><td class="val-current">($${fmt(pmiAnnual)})</td><td class="val-market">($${fmt(pmiAnnual)})</td></tr>`:''}
-        <tr class="subtotal highlight-row"><td class="row-label">Annual Cash Flow</td><td class="val-current">$${fmt(cfC)}</td><td class="val-market">$${fmt(cfM)}</td></tr>
+        ${capexAnnual>0?`<tr><td class="row-label">Less: CapEx Reserve</td><td class="val-current">($${fmt(capexAnnual)})</td><td class="val-market">($${fmt(capexAnnual)})</td></tr>`:''}
+        <tr class="subtotal highlight-row"><td class="row-label">Annual Cash Flow (after CapEx)</td><td class="val-current">$${fmt(cfC)}</td><td class="val-market">$${fmt(cfM)}</td></tr>
         <tr><td class="row-label">Monthly Cash Flow</td><td class="val-current">$${fmt2(cfC/12)}</td><td class="val-market">$${fmt2(cfM/12)}</td></tr>
         <tr><td class="row-label">Cash Flow / Door / Month</td><td class="val-current">$${fmt2(cfDoorC)}</td><td class="val-market">$${fmt2(cfDoorM)}</td></tr>
-        <tr><td class="row-label">CF / Door After CapEx</td><td class="val-current">$${fmt2(cfDoorCapexC)}</td><td class="val-market">$${fmt2(cfDoorCapexM)}</td></tr>
         <tr class="section-head"><td colspan="3">Tax-Adjusted Returns (est. — consult CPA)</td></tr>
         <tr class="depr-row-c"><td class="row-label">Annual Depreciation Deduction</td><td class="val-current">$${fmt(annualDepr)}</td><td class="val-market">$${fmt(annualDepr)}</td></tr>
         <tr class="shield-row-c"><td class="row-label">Est. Tax Shield (${Math.round(marginalRate*100)}% rate)</td><td class="val-current">+$${fmt(annualTaxShield)}/yr</td><td class="val-market">+$${fmt(annualTaxShield)}/yr</td></tr>
@@ -1070,8 +1081,8 @@ function runAnalysis() {
             <div class="metric-box current"><div class="label">Cash-on-Cash</div><div class="value">${fmtP(cocC)}</div><div class="sub">Target 6%+</div></div>
             <div class="metric-box current"><div class="label">GRM</div><div class="value">${grmC.toFixed(1)}x</div><div class="sub">Target &lt;10x</div></div>
             <div class="metric-box current"><div class="label">DSCR</div><div class="value">${dscrC.toFixed(2)}x</div><div class="sub">Target 1.25x+</div></div>
-            <div class="metric-box current"><div class="label">Expense Ratio</div><div class="value">${fmtP(expRatioC)}</div><div class="sub">Normal 35–50%</div></div>
-            <div class="metric-box current"><div class="label">CF / Door</div><div class="value">$${fmt2(cfDoorC)}</div><div class="sub">Target $200+</div></div>
+            <div class="metric-box current"><div class="label">Expense Ratio</div><div class="value">${fmtP(expRatioC)}</div><div class="sub">Normal 45–55%</div></div>
+            <div class="metric-box current"><div class="label">CF / Door</div><div class="value">$${fmt2(cfDoorC)}</div><div class="sub">Target $125+ after CapEx</div></div>
           </div>
         </div>
         <div>
@@ -1081,8 +1092,8 @@ function runAnalysis() {
             <div class="metric-box market"><div class="label">Cash-on-Cash</div><div class="value">${fmtP(cocM)}</div><div class="sub">Target 6%+</div></div>
             <div class="metric-box market"><div class="label">GRM</div><div class="value">${grmM.toFixed(1)}x</div><div class="sub">Target &lt;10x</div></div>
             <div class="metric-box market"><div class="label">DSCR</div><div class="value">${dscrM.toFixed(2)}x</div><div class="sub">Target 1.25x+</div></div>
-            <div class="metric-box market"><div class="label">Expense Ratio</div><div class="value">${fmtP(expRatioM)}</div><div class="sub">Normal 35–50%</div></div>
-            <div class="metric-box market"><div class="label">CF / Door</div><div class="value">$${fmt2(cfDoorM)}</div><div class="sub">Target $200+</div></div>
+            <div class="metric-box market"><div class="label">Expense Ratio</div><div class="value">${fmtP(expRatioM)}</div><div class="sub">Normal 45–55%</div></div>
+            <div class="metric-box market"><div class="label">CF / Door</div><div class="value">$${fmt2(cfDoorM)}</div><div class="sub">Target $125+ after CapEx</div></div>
           </div>
         </div>
       </div>
@@ -1108,7 +1119,7 @@ function runAnalysis() {
       <div class="irr-context">
         <strong>What IRR means:</strong> Every dollar in and out over the full hold period expressed as an annualized %. The single most useful number for comparing real estate to other investments.<br>
         <strong>Benchmarks:</strong> S&amp;P 500 historical avg ~10%/yr. Clear 10–12%+ to justify illiquidity vs. indexing. 8–10% acceptable. Below 8% is weak.<br>
-        <strong>Exit method:</strong> Sale price = higher of terminal cap rate (NOI ÷ ${fmtP(terminalCap*100)}) or ${fmtP(appreciation*100)}/yr appreciation, less ${fmtP(sellCostsPct*100)} selling costs and ~$${fmt(deprRecaptureTax)} depreciation recapture tax.<br>
+        <strong>Exit method:</strong> Sale price = sale-year NOI ÷ ${fmtP(terminalCap*100)} terminal cap, less ${fmtP(sellCostsPct*100)} selling costs, depreciation recapture and capital gains tax (current rents: ~$${fmt(taxSaleC.total)}). Cash flow in the IRR is after the CapEx reserve.<br>
         <strong>Note:</strong> Annual tax shield (~$${fmt(annualTaxShield)}/yr) not included in IRR — treat as additional bonus return.
       </div>
     </div>
@@ -1195,8 +1206,8 @@ function runAnalysis() {
       </div>
       <p class="upside-note" style="margin-top:10px;">
         ⚑ = PMI active. &nbsp;|&nbsp;
-        *Exit Value = higher of terminal cap rate (NOI÷${fmtP(terminalCap*100)}) or ${fmtP(appreciation*100)}/yr appreciation. &nbsp;|&nbsp;
-        †Net if Sold = Exit Value − ${fmtP(sellCostsPct*100)} selling costs − loan balance − est. depr. recapture ($${fmt(deprRecaptureTax)}).
+        *Exit Value (current rents) = sale-year NOI ÷ ${fmtP(terminalCap*100)}. Cash flow is after CapEx reserve. &nbsp;|&nbsp;
+        †Net if Sold = Exit Value − ${fmtP(sellCostsPct*100)} selling costs − loan balance − recapture and capital gains tax for that year.
         Each expense line inflates at its own rate in the projection.
       </p>
     </div>
@@ -1204,8 +1215,8 @@ function runAnalysis() {
     <div class="notes">
       <strong>Methodology:</strong>
       Each operating expense inflates at its own annual rate entered in the form — taxes, insurance, and utilities typically run hotter than maintenance or marketing.
-      Exit value uses the terminal cap rate method (yr-of-sale NOI ÷ terminal cap rate) floored by simple appreciation — whichever is higher — less selling costs and depreciation recapture.
-      Depreciation recapture estimated at 25% of total accumulated depreciation; actual depends on cost basis and tax situation — consult a CPA.
+      Cash flow, cash-on-cash and IRR are all after the CapEx reserve. NOI, cap rate and DSCR are before it.
+      Exit value = sale-year NOI ÷ terminal cap rate, less selling costs, then tax: 25% depreciation recapture on accumulated depreciation plus your capital gains rate on the remaining gain (basis = price + closing + rehab). Federal NIIT (3.8%) and cost-segregation are not modeled — consult a CPA.
       IRR uses net sale proceeds in the final year. Annual tax shield ($${fmt(annualTaxShield)}/yr) is not in IRR — treat as a bonus.
       Sensitivity table uses yr-1 expenses. Stress test uses yr-1 expenses and entered rate/vacancy variations.
       This tool is for informational purposes only and does not constitute financial or investment advice.
